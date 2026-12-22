@@ -1,12 +1,52 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>kusukalrc</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ku Suka LRC</title>
+</head>
+
+<body class="p-4">
+  <main class="container mx-auto">
+    <h1 class="text-2xl font-semibold mb-4">Ku Suka LRC</h1>
+
+    <div class="flex flex-col gap-4 mb-4">
+      <textarea id="lrcInput" class="border rounded resize-none py-2.5 px-4 w-full h-96" placeholder="[00:05.11] Please enter the lyrics here
+[00:09.23] This tool will help you
+[00:12.37] Just pick your problem below"></textarea>
+
+      <div class="w-full">
+        <div class="flex flex-col gap-4 w-full mb-4">
+          <label class="flex gap-4 border rounded py-2.5 px-4 cursor-pointer w-full items-center">
+            <input type="radio" name="problem" class="cursor-pointer" value="offset" checked>
+            <div class="flex flex-col">
+              <span class="font-medium">Offset</span>
+              <p class="text-sm">Lyrics show up too early or late.</p>
+            </div>
+          </label>
+
+          <label class="flex gap-4 border rounded py-2.5 px-4 cursor-pointer w-full items-center">
+            <input type="radio" name="problem" class="cursor-pointer" value="speed">
+            <div class="flex flex-col">
+              <span class="font-medium">Speed</span>
+              <p class="text-sm">First line show up in time but the next one isn't.</p>
+            </div>
+          </label>
+        </div>
+
+        <div id="offsetProblemInterface">
+          The feature is not available yet. Working on it 🫡
+        </div>
+
+        <div id="speedProblemInterface" style="display: none;">
+          The feature is not available yet either. Working on it 🫡
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
 </html>
