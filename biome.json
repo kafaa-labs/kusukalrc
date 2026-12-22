@@ -34,5 +34,8 @@
 				"organizeImports": "on"
 			}
 		}
+	},
+	"tailwind": {
+		"stylesheet": "./src/style.css"
 	}
 }
