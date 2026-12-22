@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+@theme {
+	--color-border: var(--color-gray-300);
+}
+
+@layer base {
+	*,
+	::before,
+	::after {
+		@apply border-border;
+	}
+}
