@@ -15,6 +15,17 @@ export default class Parser {
 			timeTags: [],
 		};
 
+		while (this.tokens.length > 0) {
+			this.eat();
+		}
+
 		return program;
+	}
+
+	/**
+	 * Call this only when the array tokens isn't empty.
+	 */
+	private eat(): Token {
+		return this.tokens.shift() as Token;
 	}
 }
