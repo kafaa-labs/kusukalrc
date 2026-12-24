@@ -1,13 +1,20 @@
 import "./style.css";
-import Lexer, { type Token } from "./lexer";
+import type { DocumentNode } from "./ast";
+import Lexer, { type Token, token } from "./lexer";
 import Parser from "./parser";
+
+let lrc = "";
+let tokens: Token[] = [token("EOF")];
+let ast: DocumentNode = {
+	type: "Document",
+	idTags: [],
+	timeTags: [],
+};
 
 const lrcInput = document.getElementById("lrcInput") as HTMLTextAreaElement;
 const problemInputs = document.querySelectorAll<HTMLInputElement>('input[name="problem"]');
 const offsetProblemInterface = document.getElementById("offsetProblemInterface") as HTMLDivElement;
 const speedProblemInterface = document.getElementById("speedProblemInterface") as HTMLDivElement;
-const tokensPreview = document.getElementById("tokensPreview") as HTMLPreElement;
-const astPreview = document.getElementById("astPreview") as HTMLPreElement;
 
 type Problem = "offset" | "speed";
 
@@ -28,30 +35,37 @@ const changeProblem = (problem: Problem) => {
 };
 
 lrcInput.addEventListener("input", () => {
-	let tokens: Token[] = [];
-	try {
-		tokens = new Lexer(lrcInput.value).tokenize();
+	lrc = lrcInput.value;
 
-		tokensPreview.textContent = tokens
-			.map(({ type, value }) => JSON.stringify([type, value]))
-			.join("\n");
+	try {
+		tokens = new Lexer(lrc).tokenize();
 	} catch (error) {
 		if (!(error instanceof Error)) {
 			throw error;
 		}
 
-		tokensPreview.textContent = error.message;
+		console.error(error);
+
+		tokens = [token("EOF")];
 	}
 
-	try {
-		const ast = new Parser(tokens).parse();
+	console.log(JSON.parse(JSON.stringify(tokens)));
 
-		astPreview.textContent = JSON.stringify(ast, null, 2);
+	try {
+		ast = new Parser(tokens).parse();
 	} catch (error) {
 		if (!(error instanceof Error)) {
 			throw error;
 		}
 
-		astPreview.textContent = error.message;
+		console.error(error);
+
+		ast = {
+			type: "Document",
+			idTags: [],
+			timeTags: [],
+		};
 	}
+
+	console.log(JSON.parse(JSON.stringify(ast)));
 });
