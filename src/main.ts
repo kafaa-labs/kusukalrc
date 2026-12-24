@@ -1,11 +1,13 @@
 import "./style.css";
 import Lexer from "./lexer";
+import Parser from "./parser";
 
 const lrcInput = document.getElementById("lrcInput") as HTMLTextAreaElement;
 const problemInputs = document.querySelectorAll<HTMLInputElement>('input[name="problem"]');
 const offsetProblemInterface = document.getElementById("offsetProblemInterface") as HTMLDivElement;
 const speedProblemInterface = document.getElementById("speedProblemInterface") as HTMLDivElement;
 const tokensPreview = document.getElementById("tokensPreview") as HTMLPreElement;
+const astPreview = document.getElementById("astPreview") as HTMLPreElement;
 
 type Problem = "offset" | "speed";
 
@@ -31,4 +33,8 @@ lrcInput.addEventListener("input", () => {
 	tokensPreview.textContent = tokens
 		.map(({ type, value }) => JSON.stringify([type, value]))
 		.join("\n");
+
+	const ast = new Parser(tokens).parse();
+
+	astPreview.textContent = JSON.stringify(ast, null, 2);
 });
