@@ -1,5 +1,12 @@
 export type TokenType =
-	"OpenSquareBracket" | "CloseSquareBracket" | "Number" | "Colon" | "Dot" | "String" | "EOF";
+	| "OpenSquareBracket"
+	| "CloseSquareBracket"
+	| "Identifier"
+	| "Number"
+	| "Colon"
+	| "Dot"
+	| "String"
+	| "EOF";
 
 export type Token = {
 	type: TokenType;
@@ -40,6 +47,8 @@ export default class Lexer {
 				this.advance();
 			} else if (this.isDigit(character)) {
 				this.tokenizeNumber();
+			} else if (this.isAlphabetic(character)) {
+				this.tokenizeIdentifier();
 			} else if (character === "\n") {
 				this.advance();
 			} else {
@@ -80,11 +89,27 @@ export default class Lexer {
 		this.tokens.push(token("String", str));
 	}
 
+	private tokenizeIdentifier(): void {
+		let identifier = "";
+
+		while (this.isAlphabetic(this.input[this.cursor])) {
+			identifier += this.input[this.cursor];
+
+			this.advance();
+		}
+
+		this.tokens.push(token("Identifier", identifier));
+	}
+
 	private advance(): void {
 		this.cursor++;
 	}
 
 	private isDigit(input: string): boolean {
 		return input >= "0" && input <= "9";
+	}
+
+	private isAlphabetic(input: string): boolean {
+		return (input >= "a" && input <= "z") || (input >= "A" && input <= "Z");
 	}
 }
