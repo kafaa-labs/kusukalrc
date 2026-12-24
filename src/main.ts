@@ -1,9 +1,11 @@
 import "./style.css";
+import Lexer from "./lexer";
 
-// const lrcInput = document.getElementById("lrcInput") as HTMLTextAreaElement;
+const lrcInput = document.getElementById("lrcInput") as HTMLTextAreaElement;
 const problemInputs = document.querySelectorAll<HTMLInputElement>('input[name="problem"]');
 const offsetProblemInterface = document.getElementById("offsetProblemInterface") as HTMLDivElement;
 const speedProblemInterface = document.getElementById("speedProblemInterface") as HTMLDivElement;
+const tokensPreview = document.getElementById("tokensPreview") as HTMLPreElement;
 
 type Problem = "offset" | "speed";
 
@@ -22,3 +24,11 @@ const changeProblem = (problem: Problem) => {
 		speedProblemInterface.style.display = "";
 	}
 };
+
+lrcInput.addEventListener("input", () => {
+	const tokens = new Lexer(lrcInput.value).tokenize();
+
+	tokensPreview.textContent = tokens
+		.map(({ type, value }) => JSON.stringify([type, value]))
+		.join("\n");
+});
