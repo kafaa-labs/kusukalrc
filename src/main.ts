@@ -1,5 +1,5 @@
 import "./style.css";
-import Lexer from "./lexer";
+import Lexer, { type Token } from "./lexer";
 import Parser from "./parser";
 
 const lrcInput = document.getElementById("lrcInput") as HTMLTextAreaElement;
@@ -28,11 +28,20 @@ const changeProblem = (problem: Problem) => {
 };
 
 lrcInput.addEventListener("input", () => {
-	const tokens = new Lexer(lrcInput.value).tokenize();
+	let tokens: Token[] = [];
+	try {
+		tokens = new Lexer(lrcInput.value).tokenize();
 
-	tokensPreview.textContent = tokens
-		.map(({ type, value }) => JSON.stringify([type, value]))
-		.join("\n");
+		tokensPreview.textContent = tokens
+			.map(({ type, value }) => JSON.stringify([type, value]))
+			.join("\n");
+	} catch (error) {
+		if (!(error instanceof Error)) {
+			throw error;
+		}
+
+		tokensPreview.textContent = error.message;
+	}
 
 	try {
 		const ast = new Parser(tokens).parse();
