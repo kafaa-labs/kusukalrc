@@ -8,7 +8,7 @@ export type ProgramNode = {
 
 export type IDTagNode = {
 	type: "IDTag";
-	tagType: IDTagNode;
+	tagType: string;
 	tagValue: string;
 };
 
