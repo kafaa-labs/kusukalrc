@@ -30,7 +30,7 @@ export default class Lexer {
 
 	public tokenize() {
 		while (this.cursor < this.input.length) {
-			const character = this.input[this.cursor];
+			const character = this.at();
 
 			if (character === "[") {
 				this.tokens.push(token("OpenSquareBracket"));
@@ -49,7 +49,7 @@ export default class Lexer {
 				this.tokenizeNumber();
 			} else if (this.isAlphabetic(character)) {
 				this.tokenizeIdentifier();
-				if (this.input[this.cursor] === ":") {
+				if (this.at() === ":") {
 					this.tokens.push(token("Colon"));
 					this.advance();
 					this.tokenizeString();
@@ -57,7 +57,7 @@ export default class Lexer {
 			} else if (character === "\n") {
 				this.advance();
 			} else {
-				throw new Error(`Unexpected symbol: ${JSON.stringify(this.input[this.cursor])}`);
+				throw new Error(`Unexpected symbol: ${JSON.stringify(this.at())}`);
 			}
 		}
 
@@ -69,8 +69,8 @@ export default class Lexer {
 	private tokenizeNumber(): void {
 		let digits = "";
 
-		while (this.isDigit(this.input[this.cursor])) {
-			digits += this.input[this.cursor];
+		while (this.isDigit(this.at())) {
+			digits += this.at();
 
 			this.advance();
 		}
@@ -82,15 +82,15 @@ export default class Lexer {
 		let str = "";
 
 		while (this.cursor < this.input.length) {
-			if (this.input[this.cursor] === "\n") {
+			if (this.at() === "\n") {
 				break;
 			}
 
-			if (this.input[this.cursor] === "]" && this.input[this.cursor + 1] === "\n") {
+			if (this.at() === "]" && this.input[this.cursor + 1] === "\n") {
 				break;
 			}
 
-			str += this.input[this.cursor];
+			str += this.at();
 
 			this.advance();
 		}
@@ -105,13 +105,17 @@ export default class Lexer {
 	private tokenizeIdentifier(): void {
 		let identifier = "";
 
-		while (this.isAlphabetic(this.input[this.cursor])) {
-			identifier += this.input[this.cursor];
+		while (this.isAlphabetic(this.at())) {
+			identifier += this.at();
 
 			this.advance();
 		}
 
 		this.tokens.push(token("Identifier", identifier));
+	}
+
+	private at(): string {
+		return this.input[this.cursor];
 	}
 
 	private advance(): void {
