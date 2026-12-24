@@ -31,6 +31,7 @@ export default class Lexer {
 			} else if (character === "]") {
 				this.tokens.push(token("CloseSquareBracket"));
 				this.advance();
+				this.tokenizeString();
 			} else if (character === ":") {
 				this.tokens.push(token("Colon"));
 				this.advance();
@@ -42,7 +43,7 @@ export default class Lexer {
 			} else if (character === "\n") {
 				this.advance();
 			} else {
-				this.tokenizeString();
+				throw new Error(`Unexpected symbol: ${JSON.stringify(this.input[this.cursor])}`);
 			}
 		}
 
