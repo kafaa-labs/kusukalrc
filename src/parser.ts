@@ -1,4 +1,4 @@
-import type { IDTagNode, ProgramNode, TimeTagNode } from "./ast";
+import type { DocumentNode, IDTagNode, TimeTagNode } from "./ast";
 import type { Token, TokenType } from "./lexer";
 
 export default class Parser {
@@ -8,16 +8,16 @@ export default class Parser {
 		this.tokens = tokens;
 	}
 
-	public parse(): ProgramNode {
-		const program: ProgramNode = {
-			type: "Program",
+	public parse(): DocumentNode {
+		const document: DocumentNode = {
+			type: "Document",
 			idTags: this.parseIdTags(),
 			timeTags: this.parseTimeTags(),
 		};
 
 		this.expect("EOF");
 
-		return program;
+		return document;
 	}
 
 	private parseIdTags(): IDTagNode[] {

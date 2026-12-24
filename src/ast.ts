@@ -1,7 +1,7 @@
-export type Node = ProgramNode | IDTagNode | TimeTagNode;
+export type Node = DocumentNode | IDTagNode | TimeTagNode;
 
-export type ProgramNode = {
-	type: "Program";
+export type DocumentNode = {
+	type: "Document";
 	idTags: IDTagNode[];
 	timeTags: TimeTagNode[];
 };
