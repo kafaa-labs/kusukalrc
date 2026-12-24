@@ -1,5 +1,5 @@
 import type { ProgramNode } from "./ast";
-import type { Token } from "./lexer";
+import type { Token, TokenType } from "./lexer";
 
 export default class Parser {
 	private tokens: Token[];
@@ -15,9 +15,11 @@ export default class Parser {
 			timeTags: [],
 		};
 
-		while (this.tokens.length > 0) {
+		while (this.tokens.length > 0 && this.notEOF()) {
 			this.eat();
 		}
+
+		this.expect("EOF");
 
 		return program;
 	}
@@ -25,7 +27,30 @@ export default class Parser {
 	/**
 	 * Call this only when the array tokens isn't empty.
 	 */
+	private notEOF(): boolean {
+		return this.at().type !== "EOF";
+	}
+
+	/**
+	 * Call this only when the array tokens isn't empty.
+	 */
+	private at(): Token {
+		return this.tokens[0];
+	}
+
+	/**
+	 * Call this only when the array tokens isn't empty.
+	 */
 	private eat(): Token {
 		return this.tokens.shift() as Token;
+	}
+
+	private expect(type: TokenType): Token {
+		const prev = this.eat();
+		if (!prev || prev.type !== type) {
+			throw new Error(`Parser Error: Expecting ${type} found ${prev?.value}`);
+		}
+
+		return prev;
 	}
 }
