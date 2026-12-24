@@ -67,5 +67,56 @@ lrcInput.addEventListener("input", () => {
 		};
 	}
 
+	updateOffsetPreview();
+
 	console.log(JSON.parse(JSON.stringify(ast)));
 });
+
+// ============================== OFFSET ==============================
+const offsetAmountInput = document.getElementById("offsetAmountInput") as HTMLInputElement;
+const offsetPreviewFrom = document.getElementById("offsetPreviewFrom") as HTMLSpanElement;
+const offsetPreviewTo = document.getElementById("offsetPreviewTo") as HTMLSpanElement;
+const offsetPreviewLyric = document.getElementById("offsetPreviewLyric") as HTMLDivElement;
+let offsetAmount = 0;
+
+offsetAmountInput.addEventListener("input", () => {
+	offsetAmount = parseInt(offsetAmountInput.value, 10) || 0;
+
+	// ignore the last digit
+	offsetAmount = offsetAmount / 10;
+	offsetAmount -= offsetAmount % 1;
+	offsetAmount *= 10;
+
+	console.log(offsetAmount);
+	updateOffsetPreview();
+});
+
+const updateOffsetPreview = () => {
+	const firstTimeTag = ast.timeTags[0];
+
+	if (typeof firstTimeTag === "undefined") {
+		offsetPreviewFrom.textContent = "[mm:ss.xx]";
+		offsetPreviewTo.textContent = "[mm:ss.xx]";
+		offsetPreviewLyric.textContent = "Enter the lyrics to see how the first line is shifted.";
+		return;
+	}
+
+	const from = parseTime(firstTimeTag.time * 1000);
+	const to = parseTime(firstTimeTag.time * 1000 + offsetAmount);
+	offsetPreviewFrom.textContent = `[${from.mm}:${from.ss}.${from.xx}]`;
+	offsetPreviewTo.textContent = `[${to.mm}:${to.ss}.${to.xx}]`;
+	offsetPreviewLyric.textContent = firstTimeTag.lyric;
+};
+
+const parseTime = (milliseconds: number) => {
+	const mm = Math.floor(milliseconds / 1000 / 60);
+	const ss = Math.floor(milliseconds / 1000 - mm * 60);
+	const ms = milliseconds - mm * 60 * 1000 - ss * 1000;
+	const xx = Math.floor(ms / 10);
+
+	return {
+		mm: mm.toString().padStart(2, "0"),
+		ss: ss.toString().padStart(2, "0"),
+		xx: xx.toString().padStart(2, "0"),
+	};
+};

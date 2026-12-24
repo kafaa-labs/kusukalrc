@@ -36,7 +36,25 @@
         </div>
 
         <div id="offsetProblemInterface">
-          <p>The feature is not available yet. Working on it 🫡</p>
+          <p class="mb-4">The feature is not available yet. Working on it 🫡</p>
+
+          <label for="offsetAmountInput" class="mb-2 inline-block font-medium">Offset amount</label>
+
+          <div class="mb-4 flex items-center gap-4">
+            <input type="number" id="offsetAmountInput" step="10" placeholder="0"
+              class="w-24 rounded border p-2.5 text-center font-mono">
+            <span>milliseconds</span>
+          </div>
+
+          <div class="flex flex-col rounded border bg-gray-100 px-4 py-2.5 text-sm text-gray-500">
+            <div class="mb-2 text-gray-500">Preview</div>
+            <div class="mb-2 font-mono leading-4">
+              <span id="offsetPreviewFrom">[mm:ss.xx]</span>
+              <span>-></span>
+              <span id="offsetPreviewTo" class="font-semibold text-gray-800">[mm:ss.xx]</span>
+            </div>
+            <div id="offsetPreviewLyric">Enter the lyrics to see how the first line is shifted.</div>
+          </div>
         </div>
 
         <div id="speedProblemInterface" style="display: none;">
