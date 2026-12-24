@@ -77,6 +77,10 @@ const offsetAmountInput = document.getElementById("offsetAmountInput") as HTMLIn
 const offsetPreviewFrom = document.getElementById("offsetPreviewFrom") as HTMLSpanElement;
 const offsetPreviewTo = document.getElementById("offsetPreviewTo") as HTMLSpanElement;
 const offsetPreviewLyric = document.getElementById("offsetPreviewLyric") as HTMLDivElement;
+const offsetApplyButton = document.getElementById("offsetApplyButton") as HTMLButtonElement;
+const offsetResult = document.getElementById("offsetResult") as HTMLDivElement;
+const offsetResultTextarea = document.getElementById("offsetResultTextarea") as HTMLTextAreaElement;
+
 let offsetAmount = 0;
 
 offsetAmountInput.addEventListener("input", () => {
@@ -108,6 +112,23 @@ const updateOffsetPreview = () => {
 	offsetPreviewLyric.textContent = firstTimeTag.lyric;
 };
 
+const applyOffset = (): string => {
+	const newDocument = JSON.parse(JSON.stringify(ast)) as DocumentNode;
+
+	newDocument.timeTags = newDocument.timeTags.map((timeTag) => ({
+		...timeTag,
+		time: (timeTag.time * 1000 + offsetAmount) / 1000,
+	}));
+
+	return generateLRC(newDocument);
+};
+
+offsetApplyButton.addEventListener("click", () => {
+	offsetResult.style.display = "";
+	offsetResultTextarea.value = applyOffset();
+});
+
+// ============================== HELPERS ==============================
 const parseTime = (milliseconds: number) => {
 	const mm = Math.floor(milliseconds / 1000 / 60);
 	const ss = Math.floor(milliseconds / 1000 - mm * 60);
@@ -119,4 +140,23 @@ const parseTime = (milliseconds: number) => {
 		ss: ss.toString().padStart(2, "0"),
 		xx: xx.toString().padStart(2, "0"),
 	};
+};
+
+const generateLRC = (document: DocumentNode) => {
+	let lrc = "";
+
+	for (const idTag of document.idTags) {
+		lrc += `[${idTag.tagType}:${idTag.tagValue}]\n`;
+	}
+
+	if (document.idTags.length > 0) {
+		lrc += "\n";
+	}
+
+	for (const timeTag of document.timeTags) {
+		const { mm, ss, xx } = parseTime(timeTag.time * 1000);
+		lrc += `[${mm}:${ss}.${xx}]${timeTag.lyric}\n`;
+	}
+
+	return lrc;
 };
