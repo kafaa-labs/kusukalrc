@@ -1,4 +1,4 @@
-import type { ProgramNode } from "./ast";
+import type { ProgramNode, TimeTagNode } from "./ast";
 import type { Token, TokenType } from "./lexer";
 
 export default class Parser {
@@ -12,16 +12,39 @@ export default class Parser {
 		const program: ProgramNode = {
 			type: "Program",
 			idTags: [],
-			timeTags: [],
+			timeTags: this.parseTimeTags(),
 		};
-
-		while (this.tokens.length > 0 && this.notEOF()) {
-			this.eat();
-		}
 
 		this.expect("EOF");
 
 		return program;
+	}
+
+	private parseTimeTags(): TimeTagNode[] {
+		const nodes: TimeTagNode[] = [];
+
+		while (this.tokens.length > 0 && this.notEOF()) {
+			this.expect("OpenSquareBracket");
+			const mm = parseInt(this.expect("Number").value, 10);
+			this.expect("Colon");
+			const ss = parseInt(this.expect("Number").value, 10);
+			this.expect("Dot");
+			const xx = parseInt(this.expect("Number").value, 10);
+			this.expect("CloseSquareBracket");
+
+			let lyric = "";
+			if (this.at().type === "String") {
+				lyric = this.eat().value;
+			}
+
+			nodes.push({
+				type: "TimeTag",
+				time: mm * 60 + ss + xx / 100,
+				lyric,
+			});
+		}
+
+		return nodes;
 	}
 
 	/**
