@@ -49,6 +49,11 @@ export default class Lexer {
 				this.tokenizeNumber();
 			} else if (this.isAlphabetic(character)) {
 				this.tokenizeIdentifier();
+				if (this.input[this.cursor] === ":") {
+					this.tokens.push(token("Colon"));
+					this.advance();
+					this.tokenizeString();
+				}
 			} else if (character === "\n") {
 				this.advance();
 			} else {
@@ -81,9 +86,17 @@ export default class Lexer {
 				break;
 			}
 
+			if (this.input[this.cursor] === "]" && this.input[this.cursor + 1] === "\n") {
+				break;
+			}
+
 			str += this.input[this.cursor];
 
 			this.advance();
+		}
+
+		if (str === "") {
+			return;
 		}
 
 		this.tokens.push(token("String", str));
