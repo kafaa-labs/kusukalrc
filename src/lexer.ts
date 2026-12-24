@@ -1,12 +1,5 @@
 export type TokenType =
-	| "OpenSquareBracket"
-	| "CloseSquareBracket"
-	| "Number"
-	| "Colon"
-	| "Dot"
-	| "String"
-	| "Newline"
-	| "EOF";
+	"OpenSquareBracket" | "CloseSquareBracket" | "Number" | "Colon" | "Dot" | "String" | "EOF";
 
 export type Token = {
 	type: TokenType;
@@ -47,7 +40,6 @@ export default class Lexer {
 			} else if (this.isDigit(character)) {
 				this.tokenizeNumber();
 			} else if (character === "\n") {
-				this.tokens.push(token("Newline"));
 				this.advance();
 			} else {
 				this.tokenizeString();
