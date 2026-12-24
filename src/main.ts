@@ -34,7 +34,15 @@ lrcInput.addEventListener("input", () => {
 		.map(({ type, value }) => JSON.stringify([type, value]))
 		.join("\n");
 
-	const ast = new Parser(tokens).parse();
+	try {
+		const ast = new Parser(tokens).parse();
 
-	astPreview.textContent = JSON.stringify(ast, null, 2);
+		astPreview.textContent = JSON.stringify(ast, null, 2);
+	} catch (error) {
+		if (!(error instanceof Error)) {
+			throw error;
+		}
+
+		astPreview.textContent = error.message;
+	}
 });
