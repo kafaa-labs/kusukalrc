@@ -29,7 +29,7 @@ export default class Lexer {
 	}
 
 	public tokenize() {
-		while (this.cursor < this.input.length) {
+		while (this.hasNextCharacter()) {
 			const character = this.at();
 
 			if (character === "[") {
@@ -81,7 +81,7 @@ export default class Lexer {
 	private tokenizeString(): void {
 		let str = "";
 
-		while (this.cursor < this.input.length) {
+		while (this.hasNextCharacter()) {
 			if (this.at() === "\n") {
 				break;
 			}
@@ -112,6 +112,10 @@ export default class Lexer {
 		}
 
 		this.tokens.push(token("Identifier", identifier));
+	}
+
+	private hasNextCharacter(): boolean {
+		return this.cursor < this.input.length;
 	}
 
 	private at(): string {
