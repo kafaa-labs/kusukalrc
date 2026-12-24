@@ -71,7 +71,7 @@ export default class Parser {
 	private expect(type: TokenType): Token {
 		const prev = this.eat();
 		if (!prev || prev.type !== type) {
-			throw new Error(`Parser Error: Expecting ${type} found ${prev?.value}`);
+			throw new Error(`Parser Error: Expecting ${type} found ${JSON.stringify(prev?.value)}`);
 		}
 
 		return prev;
