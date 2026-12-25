@@ -49,7 +49,7 @@ lrcInput.addEventListener("input", () => {
 		tokens = [token("EOF")];
 	}
 
-	console.log(JSON.parse(JSON.stringify(tokens)));
+	console.log(structuredClone(tokens));
 
 	try {
 		ast = new Parser(tokens).parse();
@@ -69,7 +69,7 @@ lrcInput.addEventListener("input", () => {
 
 	updateOffsetPreview();
 
-	console.log(JSON.parse(JSON.stringify(ast)));
+	console.log(structuredClone(ast));
 });
 
 // ============================== OFFSET ==============================
@@ -113,7 +113,7 @@ const updateOffsetPreview = () => {
 };
 
 const applyOffset = (): string => {
-	const newDocument = JSON.parse(JSON.stringify(ast)) as DocumentNode;
+	const newDocument = structuredClone(ast);
 
 	newDocument.timeTags = newDocument.timeTags.map((timeTag) => ({
 		...timeTag,
