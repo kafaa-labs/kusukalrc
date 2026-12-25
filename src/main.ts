@@ -18,11 +18,11 @@ const speedProblemInterface = document.getElementById("speedProblemInterface") a
 
 type Problem = "offset" | "speed";
 
-problemInputs.forEach((problemInput) => {
+for (const problemInput of problemInputs) {
 	problemInput.addEventListener("change", () => {
 		changeProblem(problemInput.value as Problem);
 	});
-});
+}
 
 const changeProblem = (problem: Problem) => {
 	if (problem === "offset") {
