@@ -128,6 +128,10 @@ offsetApplyButton.addEventListener("click", () => {
 	offsetResultTextarea.value = applyOffset();
 });
 
+offsetResultTextarea.addEventListener("focus", () => {
+	offsetResultTextarea.select();
+});
+
 // ============================== HELPERS ==============================
 const parseTime = (milliseconds: number) => {
 	const mm = Math.floor(milliseconds / 1000 / 60);
