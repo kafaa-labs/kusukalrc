@@ -12,9 +12,16 @@ let ast: DocumentNode = {
 };
 
 const lrcInput = document.getElementById("lrcInput") as HTMLTextAreaElement;
+const lrcErrorDiv = document.getElementById("lrcError") as HTMLDivElement;
+const lrcErrorMessage = document.getElementById("lrcErrorMessage") as HTMLDivElement;
 const problemInputs = document.querySelectorAll<HTMLInputElement>('input[name="problem"]');
 const offsetProblemInterface = document.getElementById("offsetProblemInterface") as HTMLDivElement;
 const speedProblemInterface = document.getElementById("speedProblemInterface") as HTMLDivElement;
+
+const updateError = (error: Error | null) => {
+	lrcErrorDiv.style.display = error === null ? "none" : "";
+	lrcErrorMessage.textContent = error?.message ?? "";
+};
 
 type Problem = "offset" | "speed";
 
@@ -35,6 +42,8 @@ const changeProblem = (problem: Problem) => {
 };
 
 lrcInput.addEventListener("input", () => {
+	updateError(null);
+
 	lrc = lrcInput.value;
 
 	try {
@@ -44,7 +53,7 @@ lrcInput.addEventListener("input", () => {
 			throw error;
 		}
 
-		console.error(error);
+		updateError(error);
 
 		tokens = [token("EOF")];
 	}
@@ -58,7 +67,7 @@ lrcInput.addEventListener("input", () => {
 			throw error;
 		}
 
-		console.error(error);
+		updateError(error);
 
 		ast = {
 			type: "Document",

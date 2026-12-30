@@ -12,9 +12,18 @@
     <h1 class="mb-4 text-2xl font-semibold">Ku Suka LRC</h1>
 
     <div class="flex gap-4 max-lg:flex-col">
-      <textarea id="lrcInput" class="h-96 w-full resize-none rounded border px-4 py-2.5" placeholder="[00:05.11] Please enter the lyrics here
+      <div class="flex w-full flex-col gap-4">
+        <textarea id="lrcInput" class="h-96 w-full resize-none rounded border px-4 py-2.5" placeholder="[00:05.11] Please enter the lyrics here
 [00:09.23] This tool will help you
 [00:12.37] Just pick your problem below"></textarea>
+
+        <div id="lrcError"
+          class="flex flex-col rounded border border-red-300 bg-red-100 px-4 py-2.5 text-sm text-red-500"
+          style="display: none;">
+          <div class="mb-2">Error</div>
+          <div id="lrcErrorMessage"></div>
+        </div>
+      </div>
 
       <div class="flex w-full flex-col gap-4">
         <div class="flex w-full flex-col gap-4">
